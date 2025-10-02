@@ -1,222 +1,257 @@
-# Student Portal & Admin Panel
+# Vidyarthi Mitra : Unified Campus ERP System
+<img width="205" height="205" alt="image" src="https://github.com/user-attachments/assets/f4530e86-ba83-4872-b1f2-6b969dd3088a" />
 
-A comprehensive full-stack student management system with separate portals for students and administrators.
 
-## 🏗️ Architecture
+A comprehensive full-stack student management system with separate portals for **students** and **administrators**, built with modern web technologies and best practices.
 
-- **Backend**: Node.js + Express + TypeScript + MongoDB
-- **Frontend Student**: React + TypeScript + TailwindCSS + Framer Motion
-- **Frontend Admin**: React + TypeScript + TailwindCSS + Framer Motion  
-- **Database**: MongoDB with Mongoose
-- **Authentication**: JWT + Refresh Tokens
-- **Documentation**: Swagger UI
-- **Container**: Docker + Docker Compose
+---
 
-## 📋 Features
+## Technology Stack
 
-### Student Portal (`http://localhost:3000`)
-- **Dashboard**: Profile overview, notifications, recent activity
-- **Fees**: View dues, payment processing, receipt downloads, payment history
-- **Library**: Browse books, search, borrowing system, QR codes
-- **Hostel**: Room allocation, service requests, room change requests
-- **Academics**: Timetable, results, transcript downloads
-- **Placements**: Job listings, application tracking, resume uploads
-- **Certificates**: Certificate requests, downloads, verification
-- **Gamification**: Points, badges, leaderboard, achievements
-- **Chatbot**: WhatsApp/Telegram integration
+* **Backend:** Node.js, Express, TypeScript, MongoDB
+* **Frontend (Student):** React, TypeScript, TailwindCSS, Framer Motion
+* **Frontend (Admin):** React, TypeScript, TailwindCSS, Framer Motion
+* **Database:** MongoDB with Mongoose ODM
+* **Authentication:** JWT with refresh tokens
+* **API Documentation:** Swagger UI
+* **Containerization:** Docker & Docker Compose
 
-### Admin Panel (`http://localhost:3001/admin`)
-- **Dashboard**: System overview, statistics, alerts
-- **User Management**: CRUD operations, bulk import/export, role management
-- **Fee Management**: Create fees, payment tracking, reports, refunds
-- **Library Management**: Book management, borrowing tracking, fines
-- **Hostel Management**: Room allocation, occupancy reports, service requests
-- **Academic Management**: Timetable creation, result uploads, course management
-- **Placement Management**: Job posting, application reviews, company management
-- **Certificate Management**: Issuance, verification, QR codes, blockchain hashes
-- **Gamification**: Award points/badges, leaderboard management
-- **Analytics**: Comprehensive reporting and predictive analytics
-- **System Tools**: File uploads, health monitoring, backup/restore
+---
 
-## 🚀 Quick Start
+## Features
+
+### Student Portal ([http://localhost:3000](http://localhost:3000))
+
+* **Dashboard:** Profile overview, notifications, and recent activity
+* **Fee Management:** View dues, process payments, download receipts, and track payment history
+* **Library System:** Browse books, search catalog, manage borrowings with QR code integration
+* **Hostel Management:** Room allocation, service requests, and room change applications
+* **Academics:** Access timetables, view results, and download transcripts
+* **Placements:** Browse job listings, track applications, and upload resumes
+* **Certificates:** Request certificates, download documents, and verify authenticity
+* **Gamification:** Earn points, unlock badges, compete on leaderboards, and track achievements
+* **Chatbot:** Integrated support via WhatsApp and Telegram
+
+### Admin Panel ([http://localhost:3001/admin](http://localhost:3001/admin))
+
+* **Dashboard:** System overview with statistics and real-time alerts
+* **User Management:** Complete CRUD operations, bulk CSV import/export, and role management
+* **Fee Management:** Create fee structures, track payments, generate reports, and process refunds
+* **Library Management:** Manage book inventory, track borrowings, and handle fines
+* **Hostel Management:** Allocate rooms, view occupancy reports, and manage service requests
+* **Academic Management:** Create timetables, upload results, and manage courses
+* **Placement Management:** Post job opportunities, review applications, and manage company partnerships
+* **Certificate Management:** Issue certificates with QR codes and blockchain-backed verification
+* **Gamification Controls:** Award points and badges, manage leaderboard rules
+* **Analytics & Insights:** Comprehensive reporting with predictive analytics
+* **System Administration:** File uploads, health monitoring, backup, and restore functionality
+
+---
+
+## Getting Started
 
 ### Prerequisites
-- Node.js 18+
-- Docker & Docker Compose
-- MongoDB (or use Docker)
+
+* Node.js 18 or higher
+* Docker & Docker Compose (recommended)
+* MongoDB (or use Docker)
 
 ### Installation
 
-1. **Clone the repository**
+#### 1. Clone the repository
+
 ```bash
-git clone <repo-url>
+git clone <repository-url>
 cd student-portal
 ```
 
-2. **Environment Setup**
+#### 2. Configure environment variables
+
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
 ```
 
-3. **Docker Setup (Recommended)**
+#### 3. Start with Docker (Recommended)
+
 ```bash
 docker-compose up -d
 ```
 
-4. **Manual Setup**
+#### 4. Manual setup (Alternative)
+
 ```bash
-# Install dependencies
+# Install dependencies for all services
 cd backend && npm install
 cd ../frontend-student && npm install
 cd ../frontend-admin && npm install
 
 # Start MongoDB (if not using Docker)
-# mongod
+mongod
 
-# Seed database
+# Seed the database with initial data
 cd backend && npm run seed
 
-# Start services
-npm run dev # Backend (port 5000)
-cd ../frontend-student && npm run dev # Student portal (port 3000)
-cd ../frontend-admin && npm run dev # Admin panel (port 3001)
+# Start all services in separate terminals
+npm run dev              # Backend on port 5000
+cd ../frontend-student && npm run dev  # Student portal on port 3000
+cd ../frontend-admin && npm run dev    # Admin panel on port 3001
 ```
 
-### Default Admin Credentials
-- **Email**: `admin@studentportal.com`
-- **Password**: `admin123`
-- **Role**: `admin`
+#### Default Admin Account
 
-## � API Documentation
+* **Email:** [admin@studentportal.com](mailto:admin@studentportal.com)
+* **Password:** admin123
+* **Role:** admin
 
-- **Swagger UI**: `http://localhost:5000/api-docs`
-- **API JSON**: `http://localhost:5000/api-docs.json`
-- **Health Check**: `http://localhost:5000/api/health`
+---
 
-## � Authentication
+## API Documentation
 
-### JWT Token Configuration
-- **Access Token Lifetime**: 1 hour
-- **Refresh Token Lifetime**: 7 days
-- **Roles**: `student`, `admin`
+* **Swagger UI:** [http://localhost:5000/api-docs](http://localhost:5000/api-docs)
+* **API Specification:** [http://localhost:5000/api-docs.json](http://localhost:5000/api-docs.json)
+* **Health Check:** [http://localhost:5000/api/health](http://localhost:5000/api/health)
 
-### API Endpoints
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/login` - User login  
-- `POST /api/auth/refresh` - Token refresh
+---
 
-## 🧪 Testing
+## Authentication System
+
+**JWT Configuration**
+
+* Access Token: 1-hour expiration
+* Refresh Token: 7-day expiration
+* User Roles: `student`, `admin`
+
+**Authentication Endpoints**
+
+* `POST /api/auth/register` — Create new user account
+* `POST /api/auth/login` — Authenticate and receive tokens
+* `POST /api/auth/refresh` — Refresh expired access token
+
+---
+
+## Testing
 
 ```bash
-# Backend tests
+# Backend unit and integration tests
 cd backend && npm test
 
-# Frontend tests
+# Frontend student portal tests
 cd frontend-student && npm test
+
+# Frontend admin panel tests
 cd frontend-admin && npm test
 
-# E2E tests
+# End-to-end tests
 npm run test:e2e
 ```
 
-## 📂 Project Structure
+---
+
+## Project Structure
 
 ```
-/
-├─ backend/                 # Node.js API server
-│  ├─ src/
-│  │  ├─ controllers/      # Route controllers
-│  │  ├─ middleware/       # Auth, validation, error handling
-│  │  ├─ models/          # MongoDB models
-│  │  ├─ routes/          # API routes
-│  │  ├─ services/        # Business logic
-│  │  └─ utils/           # Helpers, seed scripts
-│  └─ tests/              # Jest tests
-├─ frontend-student/        # Student portal React app
-│  ├─ src/
-│  │  ├─ components/      # Reusable UI components
-│  │  ├─ contexts/        # React contexts
-│  │  ├─ pages/          # Page components
-│  │  ├─ services/       # API services
-│  │  └─ utils/          # Helper functions
-│  └─ tests/             # React testing library
-├─ frontend-admin/          # Admin panel React app
-│  └─ src/               # Similar structure to student
-├─ docker-compose.yml       # Container orchestration
-├─ .env.example            # Environment template
-└─ .github/workflows/      # CI/CD pipelines
+student-portal/
+├── backend/                    # Node.js API server
+│   ├── src/
+│   │   ├── controllers/       # Request handlers
+│   │   ├── middleware/        # Auth, validation, error handling
+│   │   ├── models/            # MongoDB schemas
+│   │   ├── routes/            # API endpoints
+│   │   ├── services/          # Business logic layer
+│   │   └── utils/             # Helper functions & seed scripts
+│   └── tests/                  # Jest test suites
+│
+├── frontend-student/           # Student portal (React)
+│   ├── src/
+│   │   ├── components/        # Reusable UI components
+│   │   ├── contexts/          # React context providers
+│   │   ├── pages/             # Route components
+│   │   ├── services/          # API integration
+│   │   └── utils/             # Helper utilities
+│   └── tests/                  # React Testing Library
+│
+├── frontend-admin/             # Admin panel (React)
+│   └── src/                    # Mirror of student portal structure
+│
+├── docker-compose.yml          # Container orchestration
+├── .env.example                # Environment configuration template
+└── .github/workflows/          # CI/CD automation
 ```
 
-## 🔧 Scripts
+---
+
+## Available Scripts
 
 ### Backend
-- `npm run dev` - Development server with hot reload
-- `npm run build` - TypeScript compilation
-- `npm run start` - Production server
-- `npm run seed` - Database seeding
-- `npm test` - Jest tests
-- `npm run lint` - ESLint
-
-### Frontend
-- `npm run dev` - Vite development server
-- `npm run build` - Production build
-- `npm run preview` - Preview production build
-- `npm test` - Vitest tests
-- `npm run lint` - ESLint
-
-## 🐳 Docker
 
 ```bash
-# Start all services
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
-
-# Stop services
-docker-compose down
-
-# Rebuild images
-docker-compose up --build
+npm run dev      # Start development server with hot reload
+npm run build    # Compile TypeScript to JavaScript
+npm run start    # Start production server
+npm run seed     # Populate database with sample data
+npm test         # Run Jest test suite
+npm run lint     # Check code quality with ESLint
 ```
 
-## 📈 Acceptance Criteria
+### Frontend
 
-✅ Seed script creates admin user (admin@studentportal.com / admin123)  
-✅ GET /api/health returns success  
-✅ Swagger at /api-docs lists all endpoints  
-✅ Admin can create users, bulk import CSV, manage fees  
-✅ Student can login, view fees, pay fees, borrow/return books  
-✅ Certificate issuance creates PDF and verification works  
-✅ Leaderboard displays awarded badges & points  
-✅ Analytics endpoints return aggregated data  
-✅ All tests pass (unit + E2E)
+```bash
+npm run dev      # Start Vite development server
+npm run build    # Create optimized production build
+npm run preview  # Preview production build locally
+npm test         # Run Vitest test suite
+npm run lint     # Check code quality with ESLint
+```
 
-## 🛠️ Development
+### Docker Management
 
-### Adding New Features
-1. Create database models in `backend/src/models/`
-2. Add API routes in `backend/src/routes/`
-3. Implement controllers in `backend/src/controllers/`
-4. Create frontend pages in respective `src/pages/`
-5. Add tests in `tests/` directories
+```bash
+docker-compose up -d            # Start all services in detached mode
+docker-compose logs -f          # View real-time logs
+docker-compose down             # Stop all services
+docker-compose up --build       # Rebuild and restart services
+docker-compose down -v          # Remove volumes and clean up
+```
 
-### Environment Variables
-See `.env.example` for all required configuration variables.
+---
 
-## 📄 License
+## Acceptance Criteria
 
-MIT License - see LICENSE file for details.
+* ✅ Seed script creates default admin user (`admin@studentportal.com / admin123`)
+* ✅ Health check endpoint (`GET /api/health`) returns system status
+* ✅ Swagger documentation (`/api-docs`) lists all available endpoints
+* ✅ Admin can create users, bulk import from CSV, and manage fee structures
+* ✅ Students can log in, view outstanding fees, process payments, and manage library books
+* ✅ Certificate issuance generates PDF documents with QR code verification
+* ✅ Leaderboard displays user points, badges, and achievements
+* ✅ Analytics endpoints return aggregated insights and reports
+* ✅ All unit tests and end-to-end tests pass successfully
 
-## 🤝 Contributing
+---
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests
-5. Submit a pull request
+## Development Guide
 
-## 📞 Support
+**Adding New Features**
 
-For support, email support@studentportal.com or create an issue on GitHub.
+1. Define data models in `backend/src/models/`
+2. Create API routes in `backend/src/routes/`
+3. Implement business logic in `backend/src/controllers/`
+4. Build frontend interfaces in respective `src/pages/` directories
+5. Write comprehensive tests in `tests/` directories
+6. Update API documentation in Swagger annotations
+
+---
+
+## Environment Configuration
+
+Refer to `.env.example` for all required environment variables. Key configurations include:
+
+* Database connection strings
+* JWT secrets and expiration times
+* API keys for external services
+* Port configurations
+* File upload settings
+
+
+
